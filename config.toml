@@ -1,0 +1,9 @@
+# Force Light theme so Dark mode can never wash the text out.
+# Put this folder next to app.py: .streamlit/config.toml
+[theme]
+base = "light"
+primaryColor = "#e4572e"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#faf7f2"
+textColor = "#111111"
+font = "sans serif"

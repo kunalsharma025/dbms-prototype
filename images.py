@@ -1,0 +1,61 @@
+# images.py — product photography & brand assets.
+
+# ====================================================================
+# 1. PRODUCT PHOTOGRAPHY & BRAND ASSETS
+# ====================================================================
+
+BG_IMAGE = "https://cdn.shopify.com/s/files/1/0031/0453/8673/files/2_abb259ec-3b09-446a-b56f-d8eff0209f8a.jpg?v=1717224837"
+HERO_IMAGE = "https://cdn.shopify.com/s/files/1/0031/0453/8673/files/4_9a2a6f88-935f-4db5-8d5c-23f9b23a4e9b.jpg?v=1717224913"
+
+IMAGES = {
+    1: "https://down-tw.img.susercontent.com/file/sg-11134201-7rcco-lrwqjtgbk1w38b",
+    2: "https://cdn.mobileaudiophile.com/2024/11/Kefine-Klean-Review-Pic-20-1024x575.jpg",
+    3: "https://m.media-amazon.com/images/I/81Opq1UjG3L.jpg",
+    4: "https://gadgetstudiobd.com/wp-content/uploads/2026/08/tanchjim-bunny-dsp-hifi-iem-earphones.jpg",
+    5: "https://media.tekzone.pk/products/artti-t10-8k2tg/main-31cb54e4.webp",
+    6: "https://m.media-amazon.com/images/I/61vi1NwA7pL._AC_SL3840_.jpg",
+    7: "https://cdn.zettgear.com/main/products/kiwi-ears-astral-8-678cdf80-7d22-404e-9b5a-837192b670c4-600x.webp",
+    8: "https://gamerunlocked.pt/wp-content/uploads/2025/11/Truthear-Pure-4.webp",
+    9: "https://www.phonepart.de/media/image/product/52008/lg/simgot-em6l-hifi-iem-1dd-4ba-hybrid-gaming-in-ear.jpg",
+    10: "https://m.media-amazon.com/images/I/61NvoLjOfxL._AC_SL3840_.jpg",
+    11: "https://us.maxgaming.com/bilder/artiklar/zoom/30506_4.jpg",
+    12: "https://www.linsoul.com/cdn/shop/products/KiwiEarsCadenza-1.jpg",
+    13: "https://m.media-amazon.com/images/I/615P5fEVg7L.jpg",
+    14: "https://cdn.myikas.com/images/8248c301-8dd3-4181-a88c-d07fc039f8bf/78ca3a7a-c93c-4fda-b238-470d09297baa/image_1080.webp",
+    15: "https://www.theaudiostore.in/cdn/shop/files/simgot-supermix-4-iem-default-title-42501695013119.webp",
+    16: "https://conceptkart.com/cdn/shop/files/Concept-Kart-MOONDROP-Chu-II-2-IEM-Black-1-_5.jpg",
+    17: "https://www.headphonezone.in/cdn/shop/files/Headphone-Zone-Moondrop-Aria2-Hotspot-001.jpg",
+    18: "https://hifi-passion.de/thumbnail/bf/c6/1d/1706741224/2hxbbxglk2wrvb_600x600.jpg",
+    19: "https://images.nexusapp.co/assets/7c/99/42/768607078.jpg",
+    20: "https://conceptkart.com/cdn/shop/files/Concept-Kart-TRUTHEAR-HEXA-Hybrid-IEM-4-_3.jpg",
+    21: "https://cdn.zettgear.com/main/products/66457c915accdeb2a0ae8d58-800x800-0001-dsc00670-1-600x600.webp",
+    22: "https://cdn.shopify.com/s/files/1/0040/7201/3924/files/2_8950f18d-450f-4d74-8fad-37bc8a85a72f.jpg",
+    23: "https://kz-audio.com/images/kz-zs10-pro-x-s10.webp",
+    24: "https://m.media-amazon.com/images/I/61V3W5FB7IL._AC_US1000_.jpg",
+    25: "https://cdn.ecoustics.com/db0/wblob/17BA35E873D594/2F27/44348/2B3VcIknv_FgcNUfQOvHxCRcOCwx7RwRiwqZ9IyhgCY/letshuoer-s12-pro-iem.jpg",
+    26: "https://img.wpassets-alpha.com/uploads/160162/cart/resources/20250801/595325C2-8C51-A73E-3135-9633A155FCED.jpg",
+    27: "https://cdn.shopify.com/s/files/1/0421/5432/8214/files/Truthear-Crinacle-Zero-BLUE-2-IEM-Earphones-INDIA-9_5ae72155-2551-430d-a937-4eacfc70b974.jpg",
+    28: "https://cdn.zettgear.com/main/products/665d7775b78e841cad9238cc-0022-dsc06594-600x600.webp",
+    29: "https://prowly-prod.s3.eu-west-1.amazonaws.com/uploads/55108/assets/507892/large-8afc72de810a1c2e70e32f958e50b863.png",
+    30: "https://extremegadgets.com.bd/wp-content/uploads/2025/02/Kefine-Delci-AE-10mm-Dynamic-Driver-IEM-Earphone-7-600x600.jpg",
+    31: "https://bloomaudio.com/cdn/shop/files/thieaudio-hype4-blk-4-thumb.jpg",
+    32: "https://hifigo.com/cdn/shop/files/aful-performer5-performer-5-1dd-4ba-iems-earphone-hifigo-477523_700x700.jpg",
+    33: "https://www.audiophonics.fr/47853-big_default/moondrop-kato-dynamic-in-ear-monitor-iem-ult-32-ohm-123db-10hz-45khz-matte-steel.jpg",
+    34: "https://img.wpassets-alpha.com/uploads/160162/cart/resources/20250906/2D7A3D99-7E24-9D6D-7D1D-F1E43A7F5F61.jpg",
+    35: "https://m.media-amazon.com/images/I/61jqNK+tNrL.jpg",
+    36: "https://headphonesaddict.com/wp-content/uploads/2024/03/CCA-Trio-IEMs.jpg",
+    37: "https://m.media-amazon.com/images/I/71vJmDPnxgL._AC_SL1080_.jpg",
+    38: "https://pifferia.com/cdn/shop/files/Kiwi-Ears-Quartet-IEM-Headphones_2.jpg",
+    39: "https://image.son-video.com/images/article/ikko/IKKOOH10/oh10_5fff06711a9e4_600.jpg",
+    40: "https://www.linsoul.com/cdn/shop/files/IMG_3580.jpg",
+    41: "https://www.fujiya-avic.co.jp/img/goods/L/200000069146_l.jpg",
+    42: "https://tanchjim.com/wp-content/uploads/2023/08/one.jpg",
+    43: "https://c1.neweggimages.com/productimage/nb640/C2ZPD2608200IX5GE6E.jpg",
+    44: "https://headfonics.com/wp-content/uploads/2024/01/TRUTHEAR-HOLA-Review-featured-image.jpg",
+    45: "https://hiendportable.com/wp-content/uploads/2019/02/Moondrop-SSR-31_resize.jpg",
+    46: "https://www.e-earphone.jp/cdn/shop/files/763757_2117585_720x.jpg",
+    47: "https://m.media-amazon.com/images/I/61Dg4XhcGaL.jpg",
+    48: "https://en.pifferia.com/cdn/shop/files/Kiwi-Ears-Orchestra-Lite-IEM-_7.jpg",
+    49: "https://media.guitarcenter.com/is/image/MMGS7/M00236000000000-01-600x600.jpg",
+    50: "https://cdn.mobileaudiophile.com/2026/05/Twistura-Delta-Review-Pic-4-1024x575.jpg",
+}
