@@ -117,6 +117,36 @@ def place_order(cid, iem_id, qty):
     except Exception as e:
         return False, f"Order could not be completed: {e}"
 
+def place_orders(cid, cart):
+    """Check out the whole cart in one transaction: either every order is
+    placed and stock updated, or nothing changes."""
+    try:
+        conn = db_connect()
+        cur = conn.cursor()
+        for line in cart:  # check all stock before writing anything
+            cur.execute("SELECT stock FROM iems WHERE iem_id=%s", (line["iem_id"],))
+            row = cur.fetchone()
+            if not row or row[0] < line["qty"]:
+                cur.close(); conn.close()
+                return False, f"Insufficient stock for {line['brand']} {line['model']}."
+        cur.execute("SELECT COALESCE(MAX(order_id),0) FROM orders")
+        nid = cur.fetchone()[0]
+        placed = []
+        for line in cart:
+            nid += 1
+            cur.execute("INSERT INTO orders VALUES (%s,%s,%s,%s,%s)",
+                        (nid, cid, line["iem_id"], line["qty"], datetime.date.today()))
+            cur.execute("UPDATE iems SET stock=stock-%s WHERE iem_id=%s",
+                        (line["qty"], line["iem_id"]))
+            placed.append(nid)
+        conn.commit()
+        cur.close(); conn.close(); load_data.clear()
+        audit(f"Checkout complete: customer {cid} · {len(placed)} order(s) · "
+              + ", ".join(f"#{n}" for n in placed))
+        return True, "Checkout complete. Order(s): " + ", ".join(f"#{n}" for n in placed) + "."
+    except Exception as e:
+        return False, f"Checkout could not be completed: {e}"
+
 def add_cart(item, qty):
     for line in st.session_state.cart:
         if line["iem_id"] == item["iem_id"]:

@@ -36,7 +36,7 @@ def db_connect():
     c = db_cfg()
     return mysql.connector.connect(
         host=c["host"], port=c["port"], user=c["user"],
-        password=c["password"], database=c["database"]
+        password=c["password"], database=c["database"], connect_timeout=5
     )
 
 def try_db_password(password):
@@ -45,7 +45,7 @@ def try_db_password(password):
         try:
             conn = mysql.connector.connect(
                 host="localhost", port=3306, user=u,
-                password=password, database="iems_store"
+                password=password, database="iems_store", connect_timeout=5
             )
             conn.close()
             return u, None
@@ -66,7 +66,8 @@ def try_db_password(password):
 @st.cache_data(ttl=60)
 def load_data(host, port, user, password):
     conn = mysql.connector.connect(
-        host=host, port=port, user=user, password=password, database="iems_store"
+        host=host, port=port, user=user, password=password,
+        database="iems_store", connect_timeout=5
     )
     cur = conn.cursor(dictionary=True)
     cur.execute("""

@@ -5,7 +5,7 @@ import streamlit as st
 
 from images import IMAGES
 from store.data import country_flag, iem_blurb, inr
-from store.state import add_cart, place_order
+from store.state import add_cart, place_order, place_orders
 from store.style import error_box, hero_banner, info_box, success_box
 
 
@@ -44,13 +44,10 @@ def shop(iems, brands, orders):
         )
         c1, c2, _ = st.columns([1.2, 1.2, 4])
         if c1.button("Complete Checkout", use_container_width=True):
-            ok, msgs = True, []
-            for line in list(st.session_state.cart):
-                good, msg = place_order(user["id"], line["iem_id"], line["qty"])
-                ok, msgs = ok and good, msgs + [msg]
+            ok, msg = place_orders(user["id"], list(st.session_state.cart))
             if ok:
                 st.session_state.cart = []
-            st.session_state.order_msg = " ".join(msgs)
+            st.session_state.order_msg = msg
             st.rerun()
         if c2.button("Clear Cart", type="secondary", use_container_width=True):
             st.session_state.cart = []

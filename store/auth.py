@@ -103,7 +103,7 @@ def signup_customer(name, email, password, secrets):
         conn = db_connect()
         cur = conn.cursor()
         cur.execute("INSERT INTO customers (customer_id, name, email, phone) VALUES (%s,%s,%s,%s)",
-                    (nid, name, email, ""))
+                    (nid, name, email, None))  # NULL phone: UNIQUE allows many NULLs, not many "" 
         conn.commit()
         cur.close()
         conn.close()

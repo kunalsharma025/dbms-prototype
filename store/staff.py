@@ -56,6 +56,9 @@ def staff_view(iems, brands, customers, orders):
         if me == "meera_manager" and pending():
             warn_box(f"{len(pending())} Access Request{'s' if len(pending()) > 1 else ''} awaiting Manager approval.")
 
+        if st.session_state.emergency_until and datetime.datetime.now() >= st.session_state.emergency_until:
+            audit("Emergency access expired: meera_manager")
+            st.session_state.emergency_until = None
         if st.session_state.emergency_until and datetime.datetime.now() < st.session_state.emergency_until:
             left = st.session_state.emergency_until - datetime.datetime.now()
             warn_box(
@@ -111,6 +114,11 @@ def staff_view(iems, brands, customers, orders):
                 what = st.radio("Target Table", TABLES, format_func=lambda t: t.title(), horizontal=True)
                 days = st.number_input("Duration (Days)", 1, 30, 7)
                 if st.button("Submit Request"):
+                    if any(r["who"] == who and r["table"] == what and r["status"] == "pending"
+                           for r in st.session_state.requests):
+                        st.session_state.flash = (f"A request for {display_name(who)} · {what} "
+                                                  f"is already pending approval.")
+                        st.rerun()
                     st.session_state.requests.append({
                         "id": len(st.session_state.requests) + 1,
                         "who": who,
@@ -261,6 +269,11 @@ def staff_view(iems, brands, customers, orders):
                 new = st.text_input("New Employee Name", placeholder="Kabir Verma")
                 role = st.radio("Assigned Role", ["Developer", "Support", "Analyst", "Manager"], horizontal=True)
                 if st.button("Provision Read-Only Joiner") and new.strip():
+                    taken = {display_name(n).lower() for n in STAFF} | {
+                        j["name"].lower() for j in st.session_state.joiners}
+                    if new.strip().lower() in taken:
+                        st.session_state.flash = f"{new.strip()} already has an account."
+                        st.rerun()
                     st.session_state.joiners.append({"name": new.strip(), "role": role})
                     audit(f"Joiner added: {new.strip()} · {role} · read-only access")
                     st.session_state.flash = f"Joiner provisioned: {new.strip()} ({role})."
@@ -274,7 +287,10 @@ def staff_view(iems, brands, customers, orders):
                     st.subheader("Mover Role Transfer")
                     st.write("Anaya Support: Customer Support → Store Operations")
                     st.caption("Legacy grant: `customers` (Read)")
-                    if st.button("Revoke Legacy Access", type="secondary"):
+                    if st.session_state.get("mover_done"):
+                        st.caption("Legacy access already removed.")
+                    elif st.button("Revoke Legacy Access", type="secondary"):
+                        st.session_state.mover_done = True
                         audit("Legacy access removed: anaya_support · customers · role transfer")
                         st.session_state.flash = "Legacy access removed for Anaya Support."
                         st.rerun()
@@ -286,6 +302,8 @@ def staff_view(iems, brands, customers, orders):
                     if st.button("Revoke All Access"):
                         if who_left in STAFF and who_left not in st.session_state.revoked:
                             st.session_state.revoked.append(who_left)
+                        st.session_state.joiners = [
+                            j for j in st.session_state.joiners if j["name"] != who_left]
                         audit(f"Access removed: {who_left} · employment ended")
                         st.session_state.flash = f"All access revoked: {display_name(who_left) if who_left in STAFF else who_left}."
                         st.rerun()
